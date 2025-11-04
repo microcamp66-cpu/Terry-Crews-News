@@ -1,0 +1,252 @@
+/* Global / Reset */
+* { box-sizing: border-box; }
+html,body { margin:0; padding:0; font-family: "Inter", "Segoe UI", Arial, sans-serif; color:#111; background:#ffffff; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+.container { max-width:1100px; margin:0 auto; padding:28px; }
+
+/* Brand / Header */
+.site-header { display:flex; align-items:center; justify-content:space-between; gap:20px; border-bottom:1px solid #e6e6e6; background: #fff; position: sticky; top:0; z-index:40; }
+.brand { margin:0; font-size:1.4rem; color:#0b3d91; }
+.tagline { margin:2px 0 0 0; font-size:0.9rem; color:#666; }
+
+/* Navigation */
+.main-nav { display:flex; gap:14px; align-items:center; }
+.main-nav .nav-link { color:#333; text-decoration:none; padding:10px 8px; border-radius:6px; font-weight:600; }
+.main-nav .nav-link:hover { background:#f3f6fb; color:#0b3d91; }
+.main-nav .ativo { background:#0b3d91; color:#fff; }
+
+/* Featured */
+.featured { display:flex; gap:28px; align-items:flex-start; padding:24px 0; }
+.featured-img { width:340px; height:auto; border-radius:8px; object-fit:cover; box-shadow:0 6px 20px rgba(16,24,40,0.06); }
+.featured-text { max-width:680px; }
+.dateline { display:block; color:#888; margin-bottom:8px; font-size:0.9rem; }
+.featured-text h2 { margin:6px 0 12px 0; font-size:1.6rem; color:#0b3d91; }
+.read-more { color:#0b3d91; text-decoration:none; font-weight:700; }
+
+/* News grid */
+.news-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:18px; margin-top:18px; }
+.news-card { background:#fafafa; border:1px solid #efefef; padding:16px; border-radius:8px; }
+.news-card time { color:#888; font-size:0.85rem; display:block; margin-bottom:8px; }
+.news-card h3 { margin:6px 0 8px 0; font-size:1.05rem; color:#0b3d91; }
+.news-card p { color:#333; margin:0 0 10px 0; }
+.news-card .read-more { color:#0b3d91; font-weight:700; text-decoration:none; }
+
+/* News detail / articles */
+.news-detail { margin-top:26px; padding:18px; background:#fff; border-left:4px solid #0b3d91; border-radius:6px; }
+.section-article { padding:18px 0; }
+.section-article h2 { color:#0b3d91; margin-bottom:8px; }
+.section-article p, .section-article ul { color:#333; line-height:1.6; }
+
+/* Sidebox (aside) */
+.sidebox { background:#fbfbff; border:1px solid #efeff5; padding:16px; border-radius:8px; margin-top:18px; }
+.sidebox h4 { margin-top:0; color:#0b3d91; }
+
+/* Work list */
+.work-list { list-style: disc; padding-left:20px; color:#333; }
+
+/* Quotes */
+blockquote { margin:12px 0; padding:12px 16px; border-left:4px solid #0b3d91; background:#fbfbff; color:#333; border-radius:6px; }
+
+/* Footer */
+.site-footer { border-top:1px solid #eee; margin-top:36px; padding:18px 0; color:#666; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+
+/* Responsive */
+@media (max-width:900px) {
+  .featured { flex-direction:column; }
+  .news-grid { grid-template-columns: 1fr; }
+  .main-nav { gap:8px; }
+  .featured-img { width:100%; max-height:420px; object-fit:cover; }
+  .brand { font-size:1.1rem; }
+  .container { padding:18px; }
+}
+
+/* Layout dos livros (Obras) */
+.obra-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin: 2rem 0;
+  gap: 20px;
+}
+
+.obra-texto {
+  flex: 1;
+  max-width: 60%;
+  line-height: 1.6;
+}
+
+.obra-img {
+  width: 280px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  flex-shrink: 0;
+}
+
+/* === MELHORIAS DO BLOCO "LER MAIS" === */
+details {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-left: 4px solid #0077cc;
+  background: #f9f9f9;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+details:hover {
+  background: #f1f1f1;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #0077cc;
+  font-size: 1rem;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+summary::before {
+  content: "➕";
+  font-size: 1.1rem;
+  transition: transform 0.3s ease;
+}
+
+details[open] summary::before {
+  content: "➖";
+  transform: rotate(180deg);
+}
+
+details[open] {
+  background: #eef7ff;
+  border-left-color: #005fa3;
+}
+
+details > p {
+  margin-top: 10px;
+  line-height: 1.6;
+  color: #333;
+}
+
+
+
+/* === FILMES (detalhes expansíveis) === */
+.filmes-lista {
+  list-style: none;
+  padding-left: 0;
+}
+
+.filme-item {
+  background: #fafafa;
+  border: 1px solid #e6e6e6;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.filme-item summary {
+  cursor: pointer;
+  padding: 14px 18px;
+  font-weight: 600;
+  color: #0b3d91;
+  list-style: none;
+  position: relative;
+}
+
+.filme-item summary::marker {
+  display: none;
+}
+
+.filme-item summary:hover {
+  background: #f3f6fb;
+}
+
+.filme-conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 16px 20px;
+  background: #fff;
+  animation: fadeExpand 0.4s ease;
+}
+
+.filme-texto {
+  flex: 1 1 60%;
+  min-width: 250px;
+}
+
+.filme-img {
+  width: 250px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.filme-item[open] .filme-img {
+  transform: scale(1.02);
+}
+
+@keyframes fadeExpand {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsivo */
+@media (max-width: 700px) {
+  .filme-conteudo {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .filme-img {
+    width: 70%;
+  }
+}
+
+/* ==== CAIXAS DE TEXTO ==== */
+.caixa-texto {
+  background: #fafafa;
+  border: 1px solid #e4e4e4;
+  border-radius: 10px;
+  padding: 20px 25px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.caixa-texto:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.caixa-texto h2 {
+  color: #0b3d91;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.caixa-texto p, 
+.caixa-texto ul {
+  color: #333;
+  line-height: 1.6;
+}
+
+.caixa-texto ul {
+  padding-left: 20px;
+  margin-top: 10px;
+}
+
+/* Deixa o blockquote com mais destaque */
+blockquote {
+  background: #f5f7fb;
+  border-left: 5px solid #0b3d91;
+  border-radius: 8px;
+  padding: 16px 20px;
+  font-style: italic;
+  color: #333;
+  margin-top: 30px;
+}
